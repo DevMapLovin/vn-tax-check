@@ -30,9 +30,19 @@
  .muted{color:var(--muted);font-size:13px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
  .shotImg{display:block;max-width:100%;border:1px solid var(--line);margin-top:6px}
  @media print{ .noprint,button,details:not([open]),summary{display:none!important} details[open]{display:block} fieldset,.res{break-inside:avoid} body{max-width:none;margin:0} .res{background:#fff} .shotImg{max-height:95vh;object-fit:contain} }
+.intro{margin:12px 0 4px}.intro p{margin:6px 0}.intro ul{margin:4px 0 8px 22px;padding:0}.intro li{margin:3px 0}.intro .wish{font-style:italic;color:#2f6f4e}
 </style></head><body>
 <div class="topbar"><div><h2 style="margin:0">Kiểm tra trước khi về Việt Nam</h2><div class="muted">Tra cứu thông báo tạm hoãn xuất cảnh và đăng ký kinh doanh từ các cổng thông tin chính thức</div></div><button class="noprint" onclick="window.print()">🖨️ In trang</button></div>
-<p class="warn-box"><b>Bản thử nghiệm công khai.</b> Công cụ cộng đồng độc lập, không phải cổng chính thức. Mỗi tra cứu được gửi trực tiếp tới cổng chính thức trong một phiên trình duyệt riêng và không được lưu lại. <b>Kết quả "chưa tìm thấy" không có nghĩa là bạn không có nợ thuế hay chắc chắn được xuất cảnh.</b></p>
+<div class="intro">
+ <p>Công cụ này dành cho cô bác, anh chị ở nước ngoài khó truy cập các trang của cơ quan nhà nước Việt Nam, và giúp tiết kiệm thời gian khỏi phải nhập lại thông tin cá nhân nhiều lần ở nhiều nơi. Chỉ cần nhập số giấy tờ một lần, rồi:</p>
+ <ul>
+  <li>Kiểm tra bạn có (hoặc sắp có) <b>thông báo tạm hoãn xuất cảnh</b>, hay đã được <b>hủy tạm hoãn</b> chưa.</li>
+  <li>Kiểm tra thông tin cá nhân của bạn có bị <b>dùng để đăng ký doanh nghiệp</b> ở Việt Nam hay không.</li>
+ </ul>
+ <p>Công cụ <b>không lưu dữ liệu cá nhân</b>: mỗi tra cứu được gửi thẳng tới cổng chính thức trong một phiên trình duyệt riêng rồi xoá ngay. Tra cứu xong, bạn có thể lưu ảnh chụp màn hình về máy hoặc in cả trang để mang theo. Mã nguồn mở tại <a href="https://github.com/DevMapLovin/vn-tax-check" target="_blank" rel="noopener">github.com/DevMapLovin/vn-tax-check</a>.</p>
+ <p class="warn-box"><b>Bản thử nghiệm công khai</b> do cộng đồng xây dựng, không phải cổng chính thức. <b>Kết quả "chưa tìm thấy" không có nghĩa là bạn không có nợ thuế hay chắc chắn được xuất cảnh.</b></p>
+ <p class="wish">Chúc cô bác, anh chị có một chuyến đi vui vẻ và an yên. 🌿</p>
+</div>
 <p class="muted" id="printedAt"></p>
 
 <fieldset><legend>1. Giấy tờ của bạn (nhập tất cả số bạn từng dùng)</legend>

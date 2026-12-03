@@ -2,7 +2,8 @@
 // Human-in-the-loop: the CAPTCHA image is handed to the requesting user; nothing
 // here attempts to read or solve it. One isolated browser context per lookup.
 
-import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
+import type { Browser, BrowserContext, Page } from "playwright-core";
+import { getBrowser as launchBrowser, closeBrowser, currentBrowser } from "./launch.js";
 import { detectChallenge } from "./challenge.js";
 import { applyBlocklist } from "./blocklist.js";
 
@@ -62,19 +63,13 @@ export interface Session {
   page: Page;
 }
 
-let browser: Browser | null = null;
-
 async function getBrowser(headless: boolean): Promise<Browser> {
-  if (!browser) {
-    browser = await chromium.launch({ headless });
-    browser.on("disconnected", () => (browser = null));
-  }
-  return browser;
+  return launchBrowser(headless);
 }
 
-/** Test/diagnostics only: the shared browser (null before first use), e.g. to count leaked contexts. */
+/** Test helper: the shared browser if launched, so tests can count open contexts. */
 export function getBrowserForTests(): Browser | null {
-  return browser;
+  return currentBrowser();
 }
 
 const BLOCK_MARKER = "Request Rejected";
@@ -142,7 +137,7 @@ export async function openSession(portal: Portal, opts: { headless?: boolean } =
   }
 }
 
-async function captureCaptcha(page: Page): Promise<string> {
+export async function captureCaptcha(page: Page): Promise<string> {
   const img = page.locator("#frm_dngtgt img.captchaImg").first();
   await img.waitFor({ state: "visible", timeout: 15_000 });
   // Wait until the image has actually loaded (naturalWidth > 0).
@@ -224,7 +219,7 @@ export async function submitLookup(session: Session, input: LookupInput): Promis
   }
 }
 
-interface Parsed {
+export interface Parsed {
   formStillPresent: boolean;
   captchaError: boolean;
   noData: boolean;
@@ -235,7 +230,7 @@ interface Parsed {
   pager?: string[];
 }
 
-async function parseResultArea(page: Page, docNumber: string): Promise<Parsed> {
+export async function parseResultArea(page: Page, docNumber: string): Promise<Parsed> {
   const raw = await page.evaluate(() => {
     const portlet = document.querySelector("#frm_dngtgt")?.closest(".portlet, .ibmPortletContent, td, div") ?? document.body;
     const main = document.querySelector("#frm_dngtgt")?.parentElement?.parentElement ?? document.body;
@@ -306,8 +301,7 @@ export async function closeSession(session: Session): Promise<void> {
 }
 
 export async function shutdown(): Promise<void> {
-  await browser?.close().catch(() => {});
-  browser = null;
+  await closeBrowser();
 }
 
 export class AdapterError extends Error {

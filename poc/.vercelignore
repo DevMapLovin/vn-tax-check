@@ -1,0 +1,10 @@
+node_modules
+*.png
+*.jpg
+loadtest-results.json
+Dockerfile
+.dockerignore
+src/mock
+src/*.test.ts
+src/loadtest.ts
+src/smoke.ts

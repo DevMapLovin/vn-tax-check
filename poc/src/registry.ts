@@ -3,7 +3,7 @@
 // Any hit is only a candidate: legacy 9-digit CMND numbers are reused across people,
 // so the caller must show enterprise + representative details for the user to compare.
 
-import { chromium, type Browser } from "playwright";
+import { getBrowser as launchBrowser, closeBrowser } from "./launch.js";
 import { detectChallenge } from "./challenge.js";
 import { applyBlocklist } from "./blocklist.js";
 
@@ -61,13 +61,8 @@ export interface RegistryInput {
   fullName?: string;
 }
 
-let browser: Browser | null = null;
 async function getBrowser(headless: boolean) {
-  if (!browser) {
-    browser = await chromium.launch({ headless });
-    browser.on("disconnected", () => (browser = null));
-  }
-  return browser;
+  return launchBrowser(headless);
 }
 
 export async function registryLookup(input: RegistryInput, opts: { headless?: boolean } = {}): Promise<RegistryResult> {
@@ -178,6 +173,5 @@ export async function registryLookup(input: RegistryInput, opts: { headless?: bo
 }
 
 export async function registryShutdown() {
-  await browser?.close().catch(() => {});
-  browser = null;
+  await closeBrowser();
 }

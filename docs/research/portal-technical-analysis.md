@@ -273,3 +273,17 @@ manually. All failures today were upstream timeouts, none were blocks. The retry
 (12 s × 3, fresh context) was in place for the final successful nt/se run (1 attempt, 1.8 s).
 Still unobserved: a positive hit row on nt/xc or nt/se (column layout), pagination, the
 wrong-CAPTCHA wording, the registry's "not a robot" trigger, and any access from abroad.
+
+## 10. Stateless (serverless) replay confirmed on the live portal (2026-12-03 ~09:00 UTC)
+- Context A loaded nt/xc (needed 18 attempts × 12 s during a degraded stretch), captured
+  cookies, the `search()` action URL and the CAPTCHA uuid, then closed. Context B (new
+  browser context, same UA, cookies restored) POSTed the form directly: **HTTP 200, form
+  re-rendered, new CAPTCHA issued, no WAF block**. The CAPTCHA/session binding is therefore
+  server-side (JSESSIONID + TS cookies), not tied to the browser process. This is what
+  makes a two-invocation serverless flow possible (`poc/src/stateless.ts`).
+- Caveat: both contexts shared one egress IP. Whether the F5 layer also binds the TS
+  cookie to the client IP is unknown; on Vercel the two invocations may egress from
+  different IPs in the same region. First production lookups will show it (expect
+  ACCESS_RESTRICTED or CAPTCHA_INVALID if so).
+- **Wrong-CAPTCHA wording captured:** `Mã xác nhận không hợp lệ!` rendered right after the
+  `Mã xác nhận*` label, with a fresh CAPTCHA. Already matched by `classifyResultText`.

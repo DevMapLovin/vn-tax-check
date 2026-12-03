@@ -67,8 +67,13 @@ Chromium on Vercel: `playwright-core` + `@sparticuz/chromium` (`src/launch.ts` p
 when `VERCEL` is set; locally the full Playwright build is used).
 
 Operational notes
-- Git pushes do not auto-deploy (project has git deployments disabled); deploy with
-  `cd poc && vercel deploy --prod --scope maplovin`.
+- Git pushes do not auto-deploy (project has git deployments disabled). The project's Root
+  Directory is `poc`, so deploy from the repository root (linked with `vercel link`):
+  `vercel deploy --prod --scope maplovin --yes`. Running it inside `poc/` fails with
+  "Root Directory poc does not exist".
+- 2026-12-03 12:36–12:48 UTC: every session open from sin1 timed out while the same pages
+  answered in 0.2 s from Vietnam; a hkg1 probe saw 20–40 s first-byte stalls at the same
+  minute. It cleared by itself. The user sees SOURCE_UNAVAILABLE and can retry.
 - Rate limiting from `server.ts` does not apply here (no shared state); the per-lookup
   CAPTCHA is the brake. Add Vercel WAF rate-limit rules on `/api/*` before announcing.
 - Verified from production: session open on nt/xc 8–15 s (CAPTCHA returned), health OK.

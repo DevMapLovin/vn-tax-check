@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoC – Kiểm tra trước khi về Việt Nam</title>
+<style>
+ :root{--line:#ccc;--muted:#666;--accent:#1a56a8}
+ body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#222}
+ fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:12px}
+ legend{font-weight:600}
+ label{display:block;margin:6px 0 2px}input,select,button{font:inherit;padding:6px 8px}
+ .ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 16px}
+ .ids input{width:100%;box-sizing:border-box}
+ .ids input.bad{border:1px solid #c62828;background:#fff0f0}.err{display:block;color:#c62828;font-size:12px;min-height:14px}
+ .ico{font-size:1.25em;margin-right:4px}
+ .launch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+ .launch button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;background:#f7f9fc;cursor:pointer}
+ .launch button:disabled{opacity:.4;cursor:not-allowed}
+ .launch button.done{border-color:#2e7d32;background:#eef7ee}
+ .launch button.busy{border-color:var(--accent)}
+ .res{border-left:4px solid var(--line);padding:6px 10px;margin:8px 0;background:#fafafa}
+ .res.ok{border-color:#2e7d32}.res.hit{border-color:#e65100}.res.warn{border-color:#c62828}
+ .res h4{margin:0 0 4px;font-size:15px}
+ .status{font-weight:700}
+ .res.ok .status{color:#2e7d32}.res.hit .status{color:#e65100}.res.warn .status{color:#c62828}
+ .res.ok .status .muted,.res.hit .status .muted,.res.warn .status .muted{color:var(--muted);font-weight:400}
+ .captchaImg{border:1px solid #999;vertical-align:middle;height:50px}
+ .cap{margin:6px 0}
+ pre{background:#f0f0f0;padding:8px;overflow:auto;white-space:pre-wrap;font-size:11px}
+ .warn-box{background:#fff6d6;border:1px solid #e6c200;padding:8px;border-radius:6px}
+ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}td,th{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+ .muted{color:var(--muted);font-size:13px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .shotImg{display:block;max-width:100%;border:1px solid var(--line);margin-top:6px}
+ @media print{ .noprint,button,details:not([open]),summary{display:none!important} details[open]{display:block} fieldset,.res{break-inside:avoid} body{max-width:none;margin:0} .res{background:#fff} .shotImg{max-height:95vh;object-fit:contain} }
+</style></head><body>
+<div class="topbar"><div><h2 style="margin:0">Kiểm tra trước khi về Việt Nam</h2><div class="muted">Tra cứu thông báo tạm hoãn xuất cảnh và đăng ký kinh doanh từ các cổng thông tin chính thức</div></div><button class="noprint" onclick="window.print()">🖨️ In trang</button></div>
+<p class="warn-box">Công cụ cộng đồng độc lập, không phải cổng chính thức. Mỗi tra cứu được gửi trực tiếp tới cổng chính thức trong một phiên trình duyệt riêng và không được lưu lại. <b>Kết quả "chưa tìm thấy" không có nghĩa là bạn không có nợ thuế hay chắc chắn được xuất cảnh.</b></p>
+<p class="muted" id="printedAt"></p>
+
+<fieldset><legend>1. Giấy tờ của bạn (nhập tất cả số bạn từng dùng)</legend>
+ <div class="ids">
+  <label><span class="ico">🪪</span>Thẻ căn cước công dân (12 số)<input data-id="cccd" inputmode="numeric" autocomplete="off" placeholder="giữ nguyên số 0 đầu"></label>
+  <label><span class="ico">🆔</span>Căn cước (mẫu 2024, 12 số)<input data-id="cancuoc" inputmode="numeric" autocomplete="off"></label>
+  <label><span class="ico">📇</span>CMND 9 số (cũ)<input data-id="cmnd" inputmode="numeric" autocomplete="off"></label>
+  <label><span class="ico">🛂</span>Hộ chiếu Việt Nam<input data-id="passport" autocomplete="off"></label>
+  <label><span class="ico">🧾</span>Mã số thuế cá nhân<input data-id="mst" inputmode="numeric" autocomplete="off"></label>
+  <label><span class="ico">👤</span>Họ và tên<input id="fullName" autocomplete="off"></label>
+ </div>
+ <p class="muted">Thông báo có thể gắn với số cũ: hãy tra cứu từng số bạn từng dùng. Bấm biểu tượng giấy tờ trong mỗi mục bên dưới để bắt đầu.</p>
+</fieldset>
+
+<fieldset data-card="xc"><legend>A. Thông báo tạm hoãn / gia hạn / hủy bỏ tạm hoãn xuất cảnh</legend>
+ <p class="muted">Nguồn chính thức: <a href="https://gdt.gov.vn/wps/portal/Home/nt/xc" target="_blank" rel="noopener">gdt.gov.vn/wps/portal/Home/nt/xc</a></p>
+ <div class="launch noprint"></div><div class="results"></div>
+</fieldset>
+
+<fieldset data-card="se"><legend>B. Thông báo <b>sẽ</b> tạm hoãn xuất cảnh</legend>
+ <p class="muted">Nguồn chính thức: <a href="https://gdt.gov.vn/wps/portal/Home/nt/se" target="_blank" rel="noopener">gdt.gov.vn/wps/portal/Home/nt/se</a></p>
+ <div class="launch noprint"></div><div class="results"></div>
+</fieldset>
+
+<fieldset data-card="reg"><legend>C. Đăng ký kinh doanh – cá nhân có vai trò trong doanh nghiệp</legend>
+ <p class="muted">Nguồn chính thức: <a href="https://dichvuthongtin.dkkd.gov.vn/inf/default.aspx" target="_blank" rel="noopener">dichvuthongtin.dkkd.gov.vn</a> → Dịch vụ thông tin → Vai trò của cá nhân (không cần mã xác nhận). Danh sách doanh nghiệp cụ thể là sản phẩm có phí (150.000 đ) trên cổng; công cụ chỉ đọc bảng miễn phí.</p>
+ <p class="muted">Số CMND 9 số cũ có thể trùng giữa nhiều người: kết quả chỉ là <b>ứng viên cần đối chiếu</b> theo tên và ngày sinh.</p>
+ <div class="launch noprint"></div><div class="results"></div>
+</fieldset>
+
+
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const DOCS={cccd:{ico:'🪪',label:'CCCD 12 số',tax:'cccd',reg:true,re:/^\d{12}$/,hint:'CCCD phải có đúng 12 chữ số'},cancuoc:{ico:'🆔',label:'Căn cước 2024',tax:'cccd',reg:true,re:/^\d{12}$/,hint:'Căn cước phải có đúng 12 chữ số'},cmnd:{ico:'📇',label:'CMND 9 số',tax:'cmnd',reg:true,re:/^\d{9}$/,hint:'CMND cũ phải có đúng 9 chữ số'},passport:{ico:'🛂',label:'Hộ chiếu',tax:'passport',reg:true,re:/^[A-Z]\d{7}$/i,hint:'Hộ chiếu Việt Nam gồm 1 chữ cái và 7 chữ số (ví dụ C1234567)'},mst:{ico:'🧾',label:'Mã số thuế',tax:'mst',reg:false,re:/^\d{10}(\d{3})?$/,hint:'Mã số thuế cá nhân có 10 chữ số (hoặc 13 với mã phụ thuộc)'}};
+function docOk(k){const v=val(k); return !v||DOCS[k].re.test(v);}
+const VI={NO_RECORD_FOUND:'Chưa tìm thấy thông báo',RECORDS_FOUND:'Có bản ghi – xem bảng',CAPTCHA_INVALID:'Mã xác nhận sai – nhập lại',CHALLENGE_REQUIRED:'Cổng yêu cầu xác minh không phải robot – hãy tự kiểm tra qua liên kết chính thức',NO_ROLE_FOUND:'Không có doanh nghiệp nào gắn với số giấy tờ này',ROLE_CANDIDATES_FOUND:'Có cá nhân đăng ký với số giấy tờ này',ACCESS_RESTRICTED:'Bị chặn truy cập',SOURCE_UNAVAILABLE:'Nguồn không khả dụng',INCOMPLETE_LOOKUP:'Chưa thể hoàn tất tra cứu',UNKNOWN:'Cần xác minh thêm (không phân tích được trang)'};
+const CLS={NO_RECORD_FOUND:'ok',NO_ROLE_FOUND:'ok',RECORDS_FOUND:'hit',ROLE_CANDIDATES_FOUND:'hit'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json();}
+const val=k=>($('input[data-id='+k+']').value||'').trim();
+
+// Build icon launchers for cards A, B, C; enable only the ones with a value.
+for(const card of document.querySelectorAll('fieldset[data-card]')){
+ const kind=card.dataset.card; if(kind==='browse')continue;
+ const row=$('.launch',card);
+ for(const [k,d] of Object.entries(DOCS)){ if(kind==='reg'&&!d.reg)continue;
+  const b=document.createElement('button'); b.dataset.doc=k; b.innerHTML='<span class="ico">'+d.ico+'</span>'+d.label; b.title='Tra cứu với '+d.label; b.disabled=true;
+  b.onclick=()=>launch(kind,k,b); row.appendChild(b); }
+ if(kind==='reg'){ const b=document.createElement('button'); b.dataset.doc='name'; b.innerHTML='<span class="ico">👤</span>Theo họ tên'; b.title='Tra cứu ĐKKD theo họ và tên (không kèm số)'; b.disabled=true; b.onclick=()=>launch('reg','name',b); row.appendChild(b); }
+}
+function refreshLaunchers(){
+ for(const i of document.querySelectorAll('input[data-id]')){ const k=i.dataset.id, ok=docOk(k); i.classList.toggle('bad',!ok); let e=i.parentElement.querySelector('.err'); if(!e){e=document.createElement('small');e.className='err';i.parentElement.appendChild(e);} e.textContent=ok?'':DOCS[k].hint; }
+ for(const b of document.querySelectorAll('.launch button[data-doc]')){ const k=b.dataset.doc; b.disabled=k==='name'?!$('#fullName').value.trim():(!val(k)||!docOk(k)); } }
+document.querySelectorAll('input[data-id],#fullName').forEach(i=>i.addEventListener('input',refreshLaunchers)); refreshLaunchers();
+
+function block(card,title){ const d=document.createElement('div'); d.className='res'; d.innerHTML='<h4>'+title+'</h4><div class="cap"></div><div class="status">đang tra cứu…</div><div class="table"></div><details class="shot"><summary>Ảnh chụp trang cổng chính thức</summary></details>'; $('.results',card).appendChild(d); return d; }
+function render(d,r){ const {rows,columns,newCaptchaPng,captchaPng,screenshotJpeg}=r; setTimeout(persist,0);
+ const sh=$('.shot',d); if(screenshotJpeg){ sh.innerHTML='<summary>Ảnh chụp trang cổng chính thức</summary><img class="shotImg" alt="Ảnh chụp trang cổng chính thức" src="data:image/jpeg;base64,'+screenshotJpeg+'">'; sh.style.display=''; } else { sh.style.display='none'; }
+ if(r.error&&!r.status){ r.status='INCOMPLETE_LOOKUP'; }
+ d.classList.remove('ok','hit','warn'); d.classList.add(CLS[r.status]||'warn');
+ let s='<span class="status">'+esc(VI[r.status]||r.status||r.error||'')+'</span>';
+
+ if(r.status==='INCOMPLETE_LOOKUP'||r.status==='SOURCE_UNAVAILABLE')s+=' <span class="muted">– cổng chính thức không phản hồi kịp; bấm lại biểu tượng giấy tờ để thử lại.</span>';
+ if(r.sourceUrl)s+='<br><span class="muted">Nguồn: '+esc(r.sourceUrl.replace(/^https?:\/\//,'').split('/')[0])+' · '+esc(new Date(r.lookupTimestamp||Date.now()).toLocaleString('vi-VN'))+'</span>';
+ $('.status',d).outerHTML='<div class="status">'+s+'</div>';
+ let cols=columns||[], rws=rows||[]; if(cols.length&&!cols[0]&&rws.every(x=>!x[0])){cols=cols.slice(1);rws=rws.map(x=>x.slice(1));}
+ $('.table',d).innerHTML=(rws.length)?'<table><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+rws.map(x=>'<tr>'+x.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>'+(r.pager&&r.pager.length?'<p class="muted">Có phân trang: '+esc(r.pager.join(' '))+' (chỉ hiển thị trang 1)</p>':''):'';
+}
+function captchaUI(d,png,onSubmit){ const c=$('.cap',d); c.innerHTML='<label>Mã xác nhận <img class="captchaImg" src="data:image/png;base64,'+png+'" alt="captcha"> <input class="captcha" size="8" autocomplete="off"> <button class="go">Gửi</button></label>';
+ const inp=$('.captcha',c); inp.focus(); const go=async()=>{const v=inp.value.trim(); if(!v){inp.focus();return;} $('.go',c).disabled=true; await onSubmit(v); }; $('.go',c).onclick=go; inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}}); }
+
+async function launch(kind,doc,btn){
+ const card=btn.closest('fieldset'), byName=doc==='name', num=byName?'':val(doc), D=byName?{ico:'👤',label:'Họ tên'}:DOCS[doc];
+ const d=block(card,D.ico+' '+esc(D.label)+' · '+esc(byName?$('#fullName').value.trim():num)); btn.classList.add('busy');
+ try{
+  if(kind==='reg'){ const r=await post('/api/registry',byName?{fullName:$('#fullName').value.trim()}:{docType:doc,docNumber:num,filterByType:false}); render(d,r); }
+  else{
+   $('.status',d).textContent='đang mở phiên trên cổng chính thức…';
+   const s=await post('/api/session',{portal:kind}); if(s.error){render(d,{status:s.status||'INCOMPLETE_LOOKUP',error:s.error});return;}
+   $('.status',d).textContent='nhập mã xác nhận bên trên rồi bấm Gửi (phiên hết hạn sau 3 phút)'+(s.loadAttempts>1?' – cổng chậm, đã thử '+s.loadAttempts+' lần':'');
+   const submit=async(captcha)=>{ const r=await post('/api/lookup',{sessionId:s.sessionId,docType:D.tax,docNumber:num,captcha}); render(d,r);
+     if(r.status==='CAPTCHA_INVALID'&&r.newCaptchaPng){captchaUI(d,r.newCaptchaPng,submit);} else {$('.cap',d).innerHTML='';} };
+   captchaUI(d,s.captchaPng,submit);
+  }
+ }catch(e){render(d,{status:'INCOMPLETE_LOOKUP',error:String(e)});}
+ finally{btn.classList.remove('busy');btn.classList.add('done');}
+}
+
+
+
+function persist(){ try{ const o={}; for(const c of document.querySelectorAll('fieldset[data-card]')){ o[c.dataset.card]=[...c.querySelectorAll('.res')].filter(d=>!$('.captchaImg',d)).map(d=>d.outerHTML); } sessionStorage.setItem('poc-results-v3',JSON.stringify(o)); }catch(e){} }
+try{ const o=JSON.parse(sessionStorage.getItem('poc-results-v3')||'{}'); for(const [k,arr] of Object.entries(o)){ const c=document.querySelector('fieldset[data-card="'+k+'"] .results'); if(c)c.innerHTML=arr.join(''); } }catch(e){}
+document.querySelector('.topbar').insertAdjacentHTML('beforeend','<button class="noprint" onclick="sessionStorage.removeItem(\'poc-results\');location.reload()">🗑️ Xoá kết quả</button>');
+window.addEventListener('beforeprint',()=>{$('#printedAt').textContent='In lúc '+new Date().toLocaleString('vi-VN')+' · kết quả lấy trực tiếp từ các cổng chính thức nêu trong từng mục.';});
+</script>
+<fieldset><legend>Tiếp theo là gì?</legend>
+ <p>Cục Thuế đã có hướng dẫn chính thức cho kiều bào (theo <a href="https://tuoitre.vn/cuc-thue-huong-dan-kieu-bao-tra-cuu-thong-tin-tam-hoan-xuat-canh-100261201093842629.htm" target="_blank" rel="noopener">Tuổi Trẻ, 1/12/2026</a>), nhưng hướng dẫn mới chỉ dừng ở việc tra cứu trên hai cổng thuế hoặc eTax Mobile (cần tài khoản thuế điện tử hoặc VNeID mức 2). Dưới đây là các bước nên làm tùy theo kết quả bạn vừa nhận.</p>
+ <h4>Nếu không có thông báo nào (A, B) và không có doanh nghiệp nào gắn với giấy tờ (C)</h4>
+ <ul>
+  <li>Kết quả này chỉ phản ánh dữ liệu công khai tại thời điểm tra cứu. Hãy tra cứu lại <b>trước ngày bay 1–2 tuần</b>, và tra cứu cả CMND cũ lẫn CCCD mới.</li>
+  <li>Nếu bạn còn mã số thuế cá nhân đang hoạt động ở Việt Nam, có thể cần làm thủ tục <b>chấm dứt hiệu lực mã số thuế</b> khi đã định cư ở nước ngoài để tránh phát sinh nghĩa vụ sau này.</li>
+ </ul>
+ <h4>Nếu có thông báo sẽ tạm hoãn (B) hoặc đã tạm hoãn xuất cảnh (A)</h4>
+ <ul>
+  <li>Đọc kỹ loại thông báo: <b>tạm hoãn</b>, <b>gia hạn</b> hay <b>hủy bỏ</b>. Thông báo hủy bỏ mới nhất có nghĩa là lệnh đã được gỡ; thông báo tạm hoãn hoặc gia hạn mới nhất nghĩa là lệnh còn hiệu lực.</li>
+  <li>Liên hệ <b>cơ quan thuế quản lý trực tiếp</b> ghi trên thông báo để biết số tiền nợ và cách xử lý. Theo Cục Thuế, có thể nộp thuế qua eTax Mobile hoặc Cổng dịch vụ công của ngành thuế; sau khi hoàn thành nghĩa vụ, cơ quan thuế ban hành thông báo hủy bỏ tạm hoãn.</li>
+  <li>Khi đang ở nước ngoài, liên hệ <b>cơ quan đại diện Việt Nam</b> (đại sứ quán, lãnh sự quán) – Bộ Ngoại giao đã yêu cầu thiết lập đường dây nóng bảo hộ công dân cho các trường hợp này.</li>
+  <li>Giữ lại ảnh chụp kết quả trên trang này và các giấy tờ nộp thuế để xuất trình khi cần.</li>
+ </ul>
+ <h4>Nếu C cho thấy một doanh nghiệp bạn không hề biết</h4>
+ <ul>
+  <li>Đây có thể là trường hợp <b>bị mạo danh đứng tên doanh nghiệp</b> hoặc trùng số CMND cũ với người khác. Theo Cục Thuế, hơn 240.000 trong 250.000 thông báo tạm hoãn liên quan đến chủ doanh nghiệp, hộ kinh doanh không còn hoạt động tại địa chỉ đăng ký, và cơ quan thuế đã cho biết sẽ không tạm hoãn xuất cảnh với người bị mạo danh lập doanh nghiệp.</li>
+  <li>Liên hệ <b>Phòng Đăng ký kinh doanh</b> của tỉnh/thành nơi doanh nghiệp đăng ký để trình báo và yêu cầu xác minh; mang theo CCCD và bản in trang này. Đồng thời gửi phản ánh tới cơ quan thuế quản lý doanh nghiệp đó.</li>
+  <li>Nếu đã có thông báo tạm hoãn gắn với doanh nghiệp này, làm cả hai việc trên <b>trước khi bay về Việt Nam</b>; việc xác minh có thể mất nhiều tuần.</li>
+ </ul>
+ <p class="muted">Nguồn: hướng dẫn của Cục Thuế và Bộ Ngoại giao đăng trên Tuổi Trẻ ngày 1/12/2026; Nghị định 252/2026 về tạm hoãn xuất cảnh do nợ thuế. Đây không phải tư vấn pháp lý.</p>
+</fieldset>
+
+<fieldset><legend>Bạn là văn phòng luật hoặc dịch vụ pháp lý?</legend>
+ <p>Nhiều kiều bào phát hiện vướng mắc về thuế hoặc bị mạo danh đứng tên doanh nghiệp khi đang ở nước ngoài và không biết bắt đầu từ đâu. Nếu văn phòng của bạn có thể hỗ trợ xác minh, khiếu nại hoặc xử lý các trường hợp này, hãy gửi đề xuất hợp tác tới <a href="mailto:taxhelp@maplovin.com">taxhelp@maplovin.com</a>. Chúng tôi sẽ giới thiệu các đơn vị hỗ trợ ngay trên trang này.</p>
+</fieldset>
+
+<footer class="muted" style="margin:32px 0 16px;text-align:center">Một sản phẩm cộng đồng của <a href="https://maplovin.com" target="_blank" rel="noopener">MapLovin</a></footer>
+</body></html>

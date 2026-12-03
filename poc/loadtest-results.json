@@ -1,0 +1,603 @@
+{
+  "generatedAt": "2026-12-03T08:00:24.416Z",
+  "node": "v24.22.1",
+  "platform": "win32 x64",
+  "cpus": 12,
+  "mock": {
+    "url": "http://127.0.0.1:50414",
+    "note": "local mock; no real portal traffic; all identifiers fake"
+  },
+  "totalWallMs": 165903,
+  "peakRssMB": 320,
+  "levels": [
+    {
+      "concurrency": 1,
+      "waves": 3,
+      "count": 3,
+      "success": 3,
+      "successRate": 1,
+      "p50Ms": 669,
+      "p95Ms": 1564,
+      "p99Ms": 1564,
+      "maxMs": 1564,
+      "wallMs": 2946,
+      "waveWallMs": [
+        1614,
+        675,
+        657
+      ],
+      "throughputPerS": 1.02,
+      "rssBeforeMB": 155,
+      "rssAfterMB": 169,
+      "leakedContexts": 0,
+      "statuses": {
+        "RECORDS_FOUND": 3
+      },
+      "failures": []
+    },
+    {
+      "concurrency": 5,
+      "waves": 3,
+      "count": 15,
+      "success": 15,
+      "successRate": 1,
+      "p50Ms": 982,
+      "p95Ms": 1129,
+      "p99Ms": 1129,
+      "maxMs": 1129,
+      "wallMs": 3340,
+      "waveWallMs": [
+        1102,
+        1172,
+        1066
+      ],
+      "throughputPerS": 4.49,
+      "rssBeforeMB": 169,
+      "rssAfterMB": 200,
+      "leakedContexts": 0,
+      "statuses": {
+        "RECORDS_FOUND": 9,
+        "NO_RECORD_FOUND": 6
+      },
+      "failures": []
+    },
+    {
+      "concurrency": 10,
+      "waves": 3,
+      "count": 30,
+      "success": 30,
+      "successRate": 1,
+      "p50Ms": 1416,
+      "p95Ms": 1738,
+      "p99Ms": 1831,
+      "maxMs": 1831,
+      "wallMs": 5264,
+      "waveWallMs": [
+        1742,
+        1837,
+        1685
+      ],
+      "throughputPerS": 5.7,
+      "rssBeforeMB": 200,
+      "rssAfterMB": 205,
+      "leakedContexts": 0,
+      "statuses": {
+        "RECORDS_FOUND": 15,
+        "NO_RECORD_FOUND": 15
+      },
+      "failures": []
+    },
+    {
+      "concurrency": 25,
+      "waves": 3,
+      "count": 75,
+      "success": 75,
+      "successRate": 1,
+      "p50Ms": 2688,
+      "p95Ms": 4323,
+      "p99Ms": 4358,
+      "maxMs": 4358,
+      "wallMs": 11227,
+      "waveWallMs": [
+        4365,
+        3271,
+        3591
+      ],
+      "throughputPerS": 6.68,
+      "rssBeforeMB": 205,
+      "rssAfterMB": 259,
+      "leakedContexts": 0,
+      "statuses": {
+        "RECORDS_FOUND": 39,
+        "NO_RECORD_FOUND": 36
+      },
+      "failures": []
+    },
+    {
+      "concurrency": 50,
+      "waves": 3,
+      "count": 150,
+      "success": 150,
+      "successRate": 1,
+      "p50Ms": 6212,
+      "p95Ms": 7680,
+      "p99Ms": 7801,
+      "maxMs": 7802,
+      "wallMs": 22708,
+      "waveWallMs": [
+        7810,
+        7400,
+        7498
+      ],
+      "throughputPerS": 6.61,
+      "rssBeforeMB": 259,
+      "rssAfterMB": 315,
+      "leakedContexts": 0,
+      "statuses": {
+        "RECORDS_FOUND": 75,
+        "NO_RECORD_FOUND": 75
+      },
+      "failures": []
+    }
+  ],
+  "faults": [
+    {
+      "scenario": "latency-3000ms",
+      "concurrency": 5,
+      "mode": {
+        "latencyMs": 3000,
+        "mode": "ok",
+        "scope": "all"
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "RECORDS_FOUND"
+      ],
+      "statuses": {
+        "RECORDS_FOUND": 3,
+        "NO_RECORD_FOUND": 2
+      },
+      "p50Ms": 12851,
+      "maxMs": 12882,
+      "wallMs": 12887,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "RECORDS_FOUND",
+          "phase": "done"
+        },
+        {
+          "status": "NO_RECORD_FOUND",
+          "phase": "done"
+        }
+      ],
+      "note": "3 s on every portal request (open + captcha + submit); must still succeed"
+    },
+    {
+      "scenario": "429@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "429",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "ACCESS_RESTRICTED"
+      ],
+      "statuses": {
+        "ACCESS_RESTRICTED": 5
+      },
+      "p50Ms": 936,
+      "maxMs": 1027,
+      "wallMs": 1034,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        },
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "403@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "403",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "ACCESS_RESTRICTED"
+      ],
+      "statuses": {
+        "ACCESS_RESTRICTED": 5
+      },
+      "p50Ms": 645,
+      "maxMs": 731,
+      "wallMs": 736,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        },
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "500@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "500",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 5
+      },
+      "p50Ms": 836,
+      "maxMs": 891,
+      "wallMs": 902,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "done"
+        },
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "503@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "503",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 5
+      },
+      "p50Ms": 779,
+      "maxMs": 866,
+      "wallMs": 874,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "done"
+        },
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "block@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "block",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "ACCESS_RESTRICTED"
+      ],
+      "statuses": {
+        "ACCESS_RESTRICTED": 5
+      },
+      "p50Ms": 762,
+      "maxMs": 823,
+      "wallMs": 830,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        },
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "malformed@submit",
+      "concurrency": 5,
+      "mode": {
+        "mode": "malformed",
+        "scope": "submit",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "UNKNOWN"
+      ],
+      "statuses": {
+        "UNKNOWN": 5
+      },
+      "p50Ms": 680,
+      "maxMs": 928,
+      "wallMs": 936,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "UNKNOWN",
+          "phase": "done"
+        },
+        {
+          "status": "UNKNOWN",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "wrong-captcha",
+      "concurrency": 5,
+      "mode": {
+        "mode": "ok",
+        "scope": "all",
+        "latencyMs": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "CAPTCHA_INVALID"
+      ],
+      "statuses": {
+        "CAPTCHA_INVALID": 5
+      },
+      "p50Ms": 889,
+      "maxMs": 1132,
+      "wallMs": 1141,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "CAPTCHA_INVALID",
+          "phase": "done"
+        },
+        {
+          "status": "CAPTCHA_INVALID",
+          "phase": "done"
+        }
+      ]
+    },
+    {
+      "scenario": "session-expiry",
+      "concurrency": 5,
+      "mode": {
+        "mode": "ok",
+        "scope": "all",
+        "latencyMs": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "INCOMPLETE_LOOKUP"
+      ],
+      "statuses": {
+        "INCOMPLETE_LOOKUP": 5
+      },
+      "p50Ms": 2637,
+      "maxMs": 2765,
+      "wallMs": 2765,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "INCOMPLETE_LOOKUP",
+          "phase": "done",
+          "message": "page.fill: Target page, context or browser has been closed"
+        },
+        {
+          "status": "INCOMPLETE_LOOKUP",
+          "phase": "done",
+          "message": "page.fill: Target page, context or browser has been closed"
+        }
+      ],
+      "note": "context closed 2 s after open, then submit"
+    },
+    {
+      "scenario": "429@open",
+      "concurrency": 5,
+      "mode": {
+        "mode": "429",
+        "scope": "open",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 5
+      },
+      "p50Ms": 20379,
+      "maxMs": 20493,
+      "wallMs": 20493,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 429): page.waitForSelector: Timeout 20000ms exceeded."
+        },
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 429): page.waitForSelector: Timeout 20000ms exceeded."
+        }
+      ],
+      "note": "openSession: HTTP 429 page without the form; 20 s selector wait then throws"
+    },
+    {
+      "scenario": "503@open",
+      "concurrency": 5,
+      "mode": {
+        "mode": "503",
+        "scope": "open",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 5
+      },
+      "p50Ms": 20394,
+      "maxMs": 20412,
+      "wallMs": 20412,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 503): page.waitForSelector: Timeout 20000ms exceeded."
+        },
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 503): page.waitForSelector: Timeout 20000ms exceeded."
+        }
+      ]
+    },
+    {
+      "scenario": "block@open",
+      "concurrency": 5,
+      "mode": {
+        "mode": "block",
+        "scope": "open",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "ACCESS_RESTRICTED"
+      ],
+      "statuses": {
+        "ACCESS_RESTRICTED": 5
+      },
+      "p50Ms": 375,
+      "maxMs": 430,
+      "wallMs": 430,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "open",
+          "message": "Portal returned a WAF block page (HTTP 200)"
+        },
+        {
+          "status": "ACCESS_RESTRICTED",
+          "phase": "open",
+          "message": "Portal returned a WAF block page (HTTP 200)"
+        }
+      ]
+    },
+    {
+      "scenario": "malformed@open",
+      "concurrency": 5,
+      "mode": {
+        "mode": "malformed",
+        "scope": "open",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 5,
+      "asExpected": 5,
+      "expected": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 5
+      },
+      "p50Ms": 20319,
+      "maxMs": 20496,
+      "wallMs": 20496,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 200): page.waitForSelector: Timeout 20000ms exceeded."
+        },
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Lookup form did not load (HTTP 200): page.waitForSelector: Timeout 20000ms exceeded."
+        }
+      ]
+    },
+    {
+      "scenario": "timeout@open",
+      "concurrency": 1,
+      "mode": {
+        "mode": "timeout",
+        "scope": "all",
+        "latencyMs": 0,
+        "failRate": 0
+      },
+      "count": 1,
+      "asExpected": 1,
+      "expected": [
+        "SOURCE_UNAVAILABLE",
+        "INCOMPLETE_LOOKUP"
+      ],
+      "statuses": {
+        "SOURCE_UNAVAILABLE": 1
+      },
+      "p50Ms": 36325,
+      "maxMs": 36325,
+      "wallMs": 36325,
+      "leakedContexts": 0,
+      "samples": [
+        {
+          "status": "SOURCE_UNAVAILABLE",
+          "phase": "open",
+          "message": "Portal did not answer within 12s on 3 attempts: page.goto: Timeout 12000ms exceeded."
+        }
+      ],
+      "note": "socket held; adapter first-load timeout 12 s x 3 attempts"
+    }
+  ]
+}

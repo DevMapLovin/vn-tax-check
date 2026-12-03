@@ -47,3 +47,33 @@ docker build -t vn-tax-check poc && docker run -d --restart unless-stopped -p 12
   "Bản thử nghiệm công khai" and stores nothing, which keeps exposure low but is not clearance.
 - Keep the multi-region probe running; if the portal starts returning block pages, the
   adapter reports ACCESS_RESTRICTED and the right response is to pause, not to route around.
+
+## Vercel (public beta, deployed 2026-12-03)
+
+Production: `https://vn-tax-check.vercel.app` → custom domain `tracuu.maplovin.com` once the
+CNAME is in place. Project `maplovin/vn-tax-check`, root directory `poc`, region `sin1`,
+Fluid compute, functions with `maxDuration` 120 s / 2 GB.
+
+How it fits a serverless host: the tax portal's CAPTCHA is bound to its own server-side
+session (cookies), not to our browser process (verified live, technical analysis §10). So:
+1. `POST /api/session` opens the page in a throw-away Chromium, returns the CAPTCHA image
+   and a sealed token (AES-256-GCM via `TOKEN_SECRET`) holding the portal cookies, form
+   action URL and user agent. The function then exits; nothing is stored.
+2. `POST /api/lookup` restores the cookies into a fresh context and replays the form POST
+   with the user's answer, classifies the returned HTML, and screenshots it. A wrong answer
+   returns a new image and a refreshed token.
+3. `POST /api/registry` is a single invocation (no CAPTCHA).
+Chromium on Vercel: `playwright-core` + `@sparticuz/chromium` (`src/launch.ts` picks it
+when `VERCEL` is set; locally the full Playwright build is used).
+
+Operational notes
+- Git pushes do not auto-deploy (project has git deployments disabled); deploy with
+  `cd poc && vercel deploy --prod --scope maplovin`.
+- Rate limiting from `server.ts` does not apply here (no shared state); the per-lookup
+  CAPTCHA is the brake. Add Vercel WAF rate-limit rules on `/api/*` before announcing.
+- Verified from production: session open on nt/xc 8–15 s (CAPTCHA returned), health OK.
+  Registry returned SOURCE_UNAVAILABLE at deploy time because the registry site itself
+  was down (HTTP 500 from Vietnam, redirect loop from Singapore at the same minute).
+- Residual risk: the F5 layer might bind the session to the client IP; two invocations
+  may egress from different IPs. First real lookups will show it (ACCESS_RESTRICTED or
+  CAPTCHA_INVALID on a correct code). If so, pin the worker to a Vietnamese VPS instead.
